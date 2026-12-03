@@ -8,9 +8,7 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<meta name="theme-color" content="#160526">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>SONERA SPIN BOTTLE</title>
 
@@ -18,139 +16,23 @@
 
 *{box-sizing:border-box}
 
-body{
+body{margin:0;background:linear-gradient(145deg,#160526,#4b126c,#170526);color:white;font-family:Arial;text-align:center;padding:18px}
 
- margin:0;min-height:100vh;padding:18px 12px 35px;
+h1{color:#ffb6f2}
 
- background:radial-gradient(ellipse at top,#702b91,#190526 75%);
+.panel{max-width:440px;margin:15px auto;padding:14px;background:#ffffff15;border-radius:18px}
 
- color:white;font-family:Arial,sans-serif;text-align:center
+input{padding:12px;width:65%;border:0;border-radius:12px}
 
-}
+button{padding:12px 18px;margin:5px;border:0;border-radius:20px;background:#f044c3;color:white;font-weight:bold}
 
-h1{color:#ffb6f2;font-size:25px;text-shadow:0 0 15px #ff42c8}
+#table{width:min(90vw,370px);height:min(90vw,370px);margin:35px auto;background:radial-gradient(circle,#a36b4b,#583321 72%,#24140e 73%);border:10px solid #d8a46b;border-radius:50%;position:relative;box-shadow:0 0 30px #fa59d2}
 
-.sub{color:#e8c6f0;font-size:13px}
+.player{position:absolute;transform:translate(-50%,-50%);background:#f044c3;border:2px solid white;border-radius:18px;padding:9px;font-size:12px;font-weight:bold;max-width:90px;overflow:hidden}
 
-.panel{
+#bottle{position:absolute;top:50%;left:50%;font-size:76px;transform:translate(-50%,-50%) rotate(0deg);transition:transform 5s cubic-bezier(.12,.75,.13,1)}
 
- max-width:480px;margin:18px auto;padding:15px;
-
- background:#ffffff12;border:1px solid #ffffff30;
-
- border-radius:18px
-
-}
-
-input{
-
- width:65%;padding:13px;border:0;border-radius:12px;
-
- font-size:15px;outline:none
-
-}
-
-button{
-
- border:0;border-radius:13px;padding:12px 17px;
-
- background:#ed39bd;color:white;font-weight:bold;
-
- cursor:pointer;margin:4px
-
-}
-
-button:disabled{opacity:.5}
-
-button.secondary{background:#61377d}
-
-#count{margin:12px;color:#ffcaf4}
-
-#table{
-
- width:min(90vw,390px);height:min(90vw,390px);
-
- margin:35px auto 22px;border-radius:50%;
-
- position:relative;
-
- background:radial-gradient(circle,#a86c50 0%,#75402c 57%,#402017 72%,#21100d 74%);
-
- border:12px solid #d49a62;
-
- box-shadow:0 0 0 5px #713e2d,0 0 35px #ff5bcf;
-
-}
-
-#table:before{
-
- content:"";position:absolute;inset:12px;
-
- border:3px solid #e8b47d;border-radius:50%;
-
- pointer-events:none
-
-}
-
-.player{
-
- position:absolute;z-index:4;
-
- transform:translate(-50%,-50%);
-
- min-width:58px;max-width:100px;
-
- padding:8px 10px;border-radius:20px;
-
- background:linear-gradient(135deg,#f45bd0,#8d27b2);
-
- border:2px solid #ffc6f3;
-
- font-size:12px;font-weight:bold;
-
- box-shadow:0 3px 12px #160526;
-
- overflow:hidden;text-overflow:ellipsis
-
-}
-
-.player.active{background:#fff;color:#a3239b;box-shadow:0 0 20px white}
-
-#bottle{
-
- position:absolute;z-index:3;left:50%;top:50%;
-
- width:100px;height:100px;
-
- transform:translate(-50%,-50%) rotate(0deg);
-
- transition:transform 5s cubic-bezier(.12,.75,.13,1);
-
- display:flex;align-items:center;justify-content:center;
-
- font-size:78px;filter:drop-shadow(0 5px 5px #190b15);
-
-}
-
-#result{font-size:22px;font-weight:bold;color:#ffc4f5;min-height:30px}
-
-#task{font-size:16px;line-height:1.5;color:white;margin:12px auto;max-width:450px}
-
-.actions{max-width:450px;margin:auto}
-
-.list{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-
-.tag{
-
- background:#ffffff20;border:1px solid #ffffff35;
-
- border-radius:20px;padding:7px 10px;font-size:13px
-
-}
-
-.tag button{padding:3px 7px;margin:0 0 0 5px}
-
-small{color:#e5c5ed}
+#result{font-size:22px;color:#ffc8f4;margin:20px}
 
 </style>
 
@@ -158,323 +40,137 @@ small{color:#e5c5ed}
 
 <body>
 
-<h1>♡ SONERA SPIN BOTTLE ♡</h1>
+<h1>🍾 SONERA SPIN BOTTLE</h1>
 
-<div class="sub">THE ULTIMATE PARTY GAME</div>
-
-<div class="panel">
-
- <input id="name" maxlength="18" placeholder="O‘yinchi ismi">
-
- <button onclick="addPlayer()">+ QO‘SHISH</button>
-
- <div id="count">O‘yinchilar: 0 / 12</div>
-
- <div id="players" class="list"></div>
-
-</div>
-
-<div id="table">
-
- <div id="bottle">🍾</div>
-
-</div>
-
-<div class="actions">
-
- <button id="spinbtn" onclick="spin()">🍾 AYLANTIRISH</button>
-
- <button class="secondary" onclick="resetGame()">↻ QAYTA BOSHLASH</button>
-
-</div>
+<p>O‘yinchilarni qo‘sh va o‘yinni boshlang!</p>
 
 <div class="panel">
 
- <div id="result">O‘yin boshlanishini kutmoqda</div>
+<input id="name" placeholder="Ism kiriting">
 
- <div id="task">Kamida 2 ta o‘yinchi qo‘shing!</div>
+<button onclick="add()">+ Qo‘shish</button>
 
- <button onclick="showTask('Savol')">❓ SAVOL</button>
-
- <button onclick="showTask('Topshiriq')">🎯 TOPSHIRIQ</button>
+<div id="count">O‘yinchilar: 0</div>
 
 </div>
 
+<div id="table"><div id="bottle">🍾</div></div>
+
+<button id="spin" onclick="spin()">🍾 AYLANTIR</button>
+
+<button onclick="reset()">↻ QAYTA</button>
+
 <div class="panel">
 
- <button class="secondary" onclick="toggleSound()" id="soundbtn">🔊 OVOZ: YOQIQ</button>
+<div id="result">O‘yin boshlanishini kutmoqda</div>
 
- <small>SONERA © 2026</small>
+<button onclick="task('Savol')">❓ SAVOL</button>
+
+<button onclick="task('Topshiriq')">🎯 TOPSHIRIQ</button>
+
+<div id="task"></div>
 
 </div>
 
 <script>
 
-let players=[];
+let players=[],busy=false,rotation=0,selected=-1;
 
-let spinning=false;
+const questions=["Eng yaxshi xotirangni ayt!","Sevimli qo‘shig‘ing qaysi?","Qayerga sayohat qilmoqchisan?","Eng kulgili voqeangni ayt!","O‘zingdagi eng yaxshi fazilat nima?"];
 
-let rotation=0;
+const tasks=["10 soniya raqsga tush!","Qo‘shiq kuyla!","Kulgili yuz ifodasini ko‘rsat!","Biror hayvonga taqlid qil!","Bir do‘stingni maqt!"];
 
-let selected=-1;
+function add(){
 
-let sound=true;
+ let v=document.getElementById('name'),n=v.value.trim();
 
-const questions=[
+ if(!n)return;
 
- "Eng esda qolgan kulgili voqeangni ayt!",
+ if(players.length>=12)return alert("12 kishidan oshmaydi!");
 
- "Qaysi joyga sayohat qilishni xohlaysan?",
+ if(players.some(x=>x.toLowerCase()===n.toLowerCase()))return alert("Bu ism bor!");
 
- "Eng sevimli qo‘shig‘ing qaysi?",
-
- "Do‘stlaring orasida eng kulgilisi kim?",
-
- "Biror yangi qobiliyat tanlasang, nima bo‘lardi?",
-
- "Hayotingdagi eng yaxshi kun qaysi?",
-
- "O‘zing haqingda qiziq fakt ayt!"
-
-];
-
-const tasks=[
-
- "10 soniya raqsga tush!",
-
- "Biror qo‘shiqdan qisqa parcha kuyla!",
-
- "Hamma uchun kulgili tabassum qil!",
-
- "Biror hayvonning ovoziga taqlid qil!",
-
- "O‘ng tomondagi o‘yinchiga maqtov ayt!",
-
- "10 soniyada uchta meva nomini ayt!",
-
- "Bir daqiqa davomida boshlovchi bo‘l!"
-
-];
-
-function addPlayer(){
-
- let input=document.getElementById("name");
-
- let name=input.value.trim();
-
- if(!name)return;
-
- if(players.length>=12){alert("Eng ko‘pi 12 o‘yinchi!");return}
-
- if(players.some(p=>p.toLowerCase()===name.toLowerCase())){
-
- alert("Bu ism allaqachon qo‘shilgan!");return;
-
- }
-
- players.push(name);
-
- input.value="";
-
- draw();
-
-}
-
-function removePlayer(i){
-
- if(spinning)return;
-
- players.splice(i,1);
-
- draw();
+ players.push(n);v.value="";draw();
 
 }
 
 function draw(){
 
- let list=document.getElementById("players");
+ let t=document.getElementById('table');
 
- list.innerHTML="";
-
- players.forEach((p,i)=>{
-
-  let el=document.createElement("span");
-
-  el.className="tag";
-
-  el.textContent=p;
-
-  let b=document.createElement("button");
-
-  b.textContent="×";
-
-  b.onclick=()=>removePlayer(i);
-
-  el.appendChild(b);
-
-  list.appendChild(el);
-
- });
-
- document.getElementById("count").textContent=
-
- "O‘yinchilar: "+players.length+" / 12";
-
- let table=document.getElementById("table");
-
- table.querySelectorAll(".player").forEach(e=>e.remove());
-
- let n=players.length;
+ t.querySelectorAll('.player').forEach(x=>x.remove());
 
  players.forEach((p,i)=>{
 
-  let a=(2*Math.PI*i/n)-Math.PI/2;
+ let a=2*Math.PI*i/players.length-Math.PI/2,r=t.clientWidth*.38;
 
-  let r=table.clientWidth*.39;
+ let e=document.createElement('div');e.className='player';
 
-  let el=document.createElement("div");
+ e.textContent=p;e.style.left=(50+Math.cos(a)*r/t.clientWidth*100)+'%';
 
-  el.className="player"+(i===selected?" active":"");
+ e.style.top=(50+Math.sin(a)*r/t.clientHeight*100)+'%';
 
-  el.textContent=p;
-
-  el.style.left=(50+Math.cos(a)*r/table.clientWidth*100)+"%";
-
-  el.style.top=(50+Math.sin(a)*r/table.clientHeight*100)+"%";
-
-  table.appendChild(el);
+ t.appendChild(e);
 
  });
+
+ document.getElementById('count').textContent='O‘yinchilar: '+players.length;
 
 }
 
 function spin(){
 
- if(spinning)return;
+ if(busy)return;
 
- if(players.length<2){
+ if(players.length<2)return alert('Kamida 2 o‘yinchi kerak!');
 
- alert("Kamida 2 ta o‘yinchi qo‘shing!");return;
-
- }
-
- spinning=true;
-
- selected=Math.floor(Math.random()*players.length);
-
- document.getElementById("spinbtn").disabled=true;
-
- document.getElementById("result").textContent="🍾 Shisha aylanmoqda...";
-
- document.getElementById("task").textContent="";
+ busy=true;selected=Math.floor(Math.random()*players.length);
 
  let target=selected*360/players.length;
 
- let current=rotation%360;
+ rotation+=1800+((target-rotation%360+360)%360);
 
- rotation+=1800+((target-current+360)%360);
+ document.getElementById('bottle').style.transform=`translate(-50%,-50%) rotate(${rotation}deg)`;
 
- document.getElementById("bottle").style.transform=
+ document.getElementById('result').textContent='Shisha aylanmoqda...';
 
- "translate(-50%,-50%) rotate("+rotation+"deg)";
-
- playSound();
+ document.getElementById('task').textContent='';
 
  setTimeout(()=>{
 
-  document.getElementById("result").textContent=
+ document.getElementById('result').textContent='🎉 '+players[selected]+' tanlandi!';
 
-  "🎉 "+players[selected]+" tanlandi!";
-
-  document.getElementById("task").textContent=
-
-  "Endi savol yoki topshiriqni tanlang!";
-
-  spinning=false;
-
-  document.getElementById("spinbtn").disabled=false;
-
-  draw();
+ busy=false;
 
  },5000);
 
 }
 
-function showTask(type){
+function task(type){
 
- if(selected<0){
+ if(selected<0)return alert('Avval shishani aylantiring!');
 
- alert("Avval shishani aylantiring!");return;
+ let a=type==='Savol'?questions:tasks;
 
- }
-
- let arr=type==="Savol"?questions:tasks;
-
- let item=arr[Math.floor(Math.random()*arr.length)];
-
- document.getElementById("task").textContent=
-
- (type==="Savol"?"❓ SAVOL: ":"🎯 TOPSHIRIQ: ")+item;
+ document.getElementById('task').textContent=type+': '+a[Math.floor(Math.random()*a.length)];
 
 }
 
-function resetGame(){
+function reset(){
 
- if(spinning)return;
+ if(busy)return;
 
- selected=-1;
+ players=[];selected=-1;rotation=0;draw();
 
- rotation=0;
+ document.getElementById('bottle').style.transform='translate(-50%,-50%) rotate(0deg)';
 
- document.getElementById("bottle").style.transform=
+ document.getElementById('result').textContent='Yangi o‘yin!';
 
- "translate(-50%,-50%) rotate(0deg)";
-
- document.getElementById("result").textContent="Yangi raund!";
-
- document.getElementById("task").textContent="Shishani aylantiring!";
-
- draw();
+ document.getElementById('task').textContent='';
 
 }
 
-function toggleSound(){
-
- sound=!sound;
-
- document.getElementById("soundbtn").textContent=
-
- sound?"🔊 OVOZ: YOQIQ":"🔇 OVOZ: O‘CHIQ";
-
-}
-
-function playSound(){
-
- if(!sound)return;
-
- try{
-
- let ctx=new(window.AudioContext||window.webkitAudioContext)();
-
- let osc=ctx.createOscillator();
-
- let gain=ctx.createGain();
-
- osc.connect(gain);gain.connect(ctx.destination);
-
- osc.frequency.value=440;
-
- gain.gain.setValueAtTime(.08,ctx.currentTime);
-
- gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
-
- osc.start();osc.stop(ctx.currentTime+.5);
-
- }catch(e){}
-
-}
-
-window.addEventListener("resize",draw);
+window.addEventListener('resize',draw);
 
 draw();
 
