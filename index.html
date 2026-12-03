@@ -8,55 +8,95 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>SONERA SPIN BOTTLE</title>
 
 <style>
 
-body {
+*{box-sizing:border-box}
 
-  background: linear-gradient(135deg,#17002c,#7900a8);
+body{
 
-  color: white;
+ margin:0;padding:20px 12px;
 
-  font-family: Arial;
+ background:linear-gradient(135deg,#17002c,#7900a8,#240044);
 
-  text-align: center;
+ color:white;font-family:Arial;text-align:center;
 
-  padding: 25px;
-
-}
-
-h1 {color:#ffb7f5;}
-
-.bottle {
-
-  font-size:110px;
-
-  margin:50px auto;
-
-  transition:transform 4s cubic-bezier(.1,.8,.2,1);
+ min-height:100vh;
 
 }
 
-button {
+h1{color:#ffb7f5;font-size:25px}
 
-  background:#ff42c8;
+.panel{margin:20px auto;max-width:420px}
 
-  color:white;
+input{
 
-  border:0;
+ padding:13px;border-radius:20px;border:0;
 
-  padding:16px 35px;
-
-  border-radius:30px;
-
-  font-size:20px;
+ width:65%;font-size:16px;
 
 }
 
-#result {font-size:24px;margin:30px;}
+button{
+
+ background:#ff42c8;color:white;border:0;
+
+ padding:13px 20px;border-radius:25px;
+
+ font-size:16px;margin:5px;cursor:pointer;
+
+}
+
+#table{
+
+ width:min(88vw,350px);height:min(88vw,350px);
+
+ border-radius:50%;margin:45px auto;
+
+ background:radial-gradient(circle,#a84cbb,#501078,#26003d);
+
+ border:9px solid #ff9ae9;
+
+ box-shadow:0 0 30px #ff42c8;
+
+ position:relative;
+
+}
+
+.player{
+
+ position:absolute;left:50%;top:50%;
+
+ transform:translate(-50%,-50%);
+
+ background:#ff42c8;padding:9px 12px;
+
+ border-radius:20px;font-weight:bold;
+
+ white-space:nowrap;font-size:13px;
+
+}
+
+#bottle{
+
+ position:absolute;left:50%;top:50%;
+
+ font-size:75px;
+
+ transform:translate(-50%,-50%) rotate(0deg);
+
+ transition:transform 4s cubic-bezier(.1,.8,.2,1);
+
+ z-index:3;
+
+}
+
+#result{font-size:21px;color:#ffe0fa;margin:20px}
+
+#task{font-size:17px;color:#fff;margin:15px}
 
 </style>
 
@@ -66,43 +106,165 @@ button {
 
 <h1>🍾 SONERA SPIN BOTTLE 🍾</h1>
 
-<p>Shishani aylantir!</p>
+<p>O‘yinchilarni qo‘sh va shishani aylantir!</p>
 
-<div class="bottle" id="bottle">🍾</div>
+<div class="panel">
 
-<button onclick="spin()">AYLANTIR</button>
+<input id="name" placeholder="O‘yinchi ismi">
+
+<button onclick="addPlayer()">+ Qo‘shish</button>
+
+<div id="count">O‘yinchilar: 0</div>
+
+</div>
+
+<div id="table">
+
+ <div id="bottle">🍾</div>
+
+</div>
+
+<button onclick="spin()" id="spinbtn">🍾 AYLANTIR</button>
+
+<button onclick="resetGame()">🔄 Qayta boshlash</button>
 
 <div id="result"></div>
 
+<div id="task"></div>
+
 <script>
 
-let spinning = false;
+let players=[];
 
-function spin() {
+let spinning=false;
 
- if(spinning) return;
+let rotation=0;
 
- spinning = true;
+function addPlayer(){
 
- const bottle = document.getElementById("bottle");
+ let input=document.getElementById("name");
 
- const result = document.getElementById("result");
+ let name=input.value.trim();
 
- result.innerText = "";
+ if(!name)return;
 
- const angle = 1800 + Math.floor(Math.random()*360);
+ if(players.includes(name)){
 
- bottle.style.transform = "rotate("+angle+"deg)";
+ alert("Bu o‘yinchi bor!");
 
- setTimeout(() => {
+ return;
 
-   result.innerText = "🎉 Navbatdagi o‘yinchi!";
+ }
 
-   spinning = false;
+ players.push(name);
+
+ input.value="";
+
+ drawPlayers();
+
+}
+
+function drawPlayers(){
+
+ let table=document.getElementById("table");
+
+ table.querySelectorAll(".player").forEach(e=>e.remove());
+
+ let n=players.length;
+
+ players.forEach((name,i)=>{
+
+  let angle=(360/n)*i-90;
+
+  let r=table.offsetWidth*.37;
+
+  let x=Math.cos(angle*Math.PI/180)*r;
+
+  let y=Math.sin(angle*Math.PI/180)*r;
+
+  let p=document.createElement("div");
+
+  p.className="player";
+
+  p.textContent=name;
+
+  p.style.left=`calc(50% + ${x}px)`;
+
+  p.style.top=`calc(50% + ${y}px)`;
+
+  table.appendChild(p);
+
+ });
+
+ document.getElementById("count").textContent=
+
+ "O‘yinchilar: "+n;
+
+}
+
+function spin(){
+
+ if(spinning)return;
+
+ if(players.length<2){
+
+ alert("Kamida 2 ta o‘yinchi qo‘shing!");
+
+ return;
+
+ }
+
+ spinning=true;
+
+ document.getElementById("result").textContent="";
+
+ document.getElementById("task").textContent="";
+
+ let index=Math.floor(Math.random()*players.length);
+
+ let angle=index*360/players.length;
+
+ rotation+=1800+angle-(rotation%360);
+
+ document.getElementById("bottle").style.transform=
+
+ `translate(-50%,-50%) rotate(${rotation}deg)`;
+
+ setTimeout(()=>{
+
+  document.getElementById("result").textContent=
+
+  "🎉 Tanlangan o‘yinchi: "+players[index];
+
+  document.getElementById("task").textContent=
+
+  "Navbat sizda! Savol yoki topshiriqni tanlang.";
+
+  spinning=false;
 
  },4000);
 
 }
+
+function resetGame(){
+
+ players=[];
+
+ rotation=0;
+
+ document.getElementById("bottle").style.transform=
+
+ "translate(-50%,-50%) rotate(0deg)";
+
+ document.getElementById("result").textContent="";
+
+ document.getElementById("task").textContent="";
+
+ drawPlayers();
+
+}
+
+window.addEventListener("resize",drawPlayers);
 
 </script>
 
