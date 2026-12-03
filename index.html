@@ -1,0 +1,111 @@
+
+
+<!DOCTYPE html>
+
+<html lang="uz">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SONERA SPIN BOTTLE</title>
+
+<style>
+
+body {
+
+  background: linear-gradient(135deg,#17002c,#7900a8);
+
+  color: white;
+
+  font-family: Arial;
+
+  text-align: center;
+
+  padding: 25px;
+
+}
+
+h1 {color:#ffb7f5;}
+
+.bottle {
+
+  font-size:110px;
+
+  margin:50px auto;
+
+  transition:transform 4s cubic-bezier(.1,.8,.2,1);
+
+}
+
+button {
+
+  background:#ff42c8;
+
+  color:white;
+
+  border:0;
+
+  padding:16px 35px;
+
+  border-radius:30px;
+
+  font-size:20px;
+
+}
+
+#result {font-size:24px;margin:30px;}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🍾 SONERA SPIN BOTTLE 🍾</h1>
+
+<p>Shishani aylantir!</p>
+
+<div class="bottle" id="bottle">🍾</div>
+
+<button onclick="spin()">AYLANTIR</button>
+
+<div id="result"></div>
+
+<script>
+
+let spinning = false;
+
+function spin() {
+
+ if(spinning) return;
+
+ spinning = true;
+
+ const bottle = document.getElementById("bottle");
+
+ const result = document.getElementById("result");
+
+ result.innerText = "";
+
+ const angle = 1800 + Math.floor(Math.random()*360);
+
+ bottle.style.transform = "rotate("+angle+"deg)";
+
+ setTimeout(() => {
+
+   result.innerText = "🎉 Navbatdagi o‘yinchi!";
+
+   spinning = false;
+
+ },4000);
+
+}
+
+</script>
+
+</body>
+
+</html>
